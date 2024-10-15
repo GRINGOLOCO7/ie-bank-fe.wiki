@@ -171,7 +171,7 @@ The ERD will include the following entities:
 
 ## Infrastructure Architecture Design
 
-
+![](images/Screenshot 2024-10-15 225956.png)
 
 The **Bank Account Management System** will follow a layered architecture design, which separates different concerns and enhances scalability, user-friendly UI, and CRUD actions.
 
