@@ -1,96 +1,110 @@
 # Introduction
 
+The **Bank Account Management System** is being developed to streamline and automate account handling at IE Bank Corp. The project involves the creation of a web-based application that allows for CRUD (Create, Read, Update, Delete) operations on bank accounts. The system integrates with a backend API and a PostgreSQL database and is currently in the **User Acceptance Testing (UAT)** phase before final deployment to production.
 
-
+---
 
 ## General System Description
-`- Describe why the software (or upgrade) is being developed,`
-`- Describe the functions of each component and identify the respective interfaces`
 
+- The system is being developed to improve the efficiency of managing bank accounts by automating processes and reducing manual input errors.
+  
+- **Components:**
+  1. **Frontend (Bank Web Portal):** A user-friendly web interface for managing bank accounts.
+  2. **Backend (RESTful API):** Processes requests from the frontend and performs operations on the database.
+  3. **PostgreSQL Database:** Stores all user and account data.
+
+- **Interfaces:**
+  - **User Interface (Web Portal):** Allows interaction with the account management system.
+  - **REST API:** Facilitates CRUD operations and communication between the frontend and the database.
+  - **Database Interface:** Performs data transactions like storing, updating, and retrieving account details.
+
+---
 
 ### System Environments and Modes
-`- Describe the environments the proposed system requires: test, development, production, etc. Modes could consist of recovery, standby, outage, debug, etc...`
 
+- **Development Environment:** Where the system is built and unit-tested.
+- **Testing (UAT) Environment:** For integration and acceptance testing by the business analysts.
+- **Production Environment:** The live environment where the system will be available to bank employees and users.
+  
+- **Modes:**
+  - **Normal Mode:** Daily operations like creating, updating, and deleting accounts.
+  - **Debug Mode:** Troubleshooting system errors during development and testing phases.
+  - **Disaster Recovery Mode:** Backup and restore processes in case of failure.
+
+---
 
 ### User Characteristics
-`Describe those characteristics of the end users that have an effect on the specific`
-`requirements of the software. `
 
-`Some items to consider include:`
-`- Input display and user interface`
-`- Operator control requirements`
-`- User Operations and Practices`
+The end users include bank employees (admin and non-admin roles), with varying levels of access and responsibilities.
 
+- **Input Display/User Interface:** Web-based interface allowing for easy navigation and clear account management.
+- **Operator Control Requirements:** Role-based access control ensuring that only authorized users can perform sensitive operations (e.g., deleting accounts).
+- **User Operations:** Users perform operations like creating new accounts, updating account details, processing transactions, and generating reports.
+
+---
 
 ### Operational Scenarios
-`Provide a descriptive example of how the system may be used as an operational scenario (i.e., normal, operation, disaster mode, etc.) without describing how it would be designed.`
 
+1. **Normal Operation:** 
+   - A bank employee logs into the system, views a list of accounts, and updates account information as needed.
+
+2. **Disaster Mode:** 
+   - In case of data loss, the system administrator initiates the recovery process from the most recent backup.
+
+---
 
 ### Standards, Procedures, and Processes Used in this Project
-`This section includes documentation procedures, software coding standards or practices to be used, reports, and review standards.`
 
+- **Software Development Process:** Follows Agile methodology with iterative development and continuous testing.
+- **Coding Standards:** Adheres to RESTful API standards for backend development.
+- **Version Control:** Managed via Git with separate branches for development, testing, and production.
+- **Review and Documentation Standards:** Peer reviews of code and maintaining detailed documentation on system functions and testing procedures.
 
-
+---
 
 ## System Context
-`- List the most important features and capabilities,`
-`- What is the software project intended to accomplish (objectives)`
-`- summarize the decision to develop software of a particular type`
 
+- **Important Features:**
+  - Secure user login.
+  - CRUD operations for bank accounts.
+  - Role-based access control.
+  - Transaction processing.
+  - Report generation (CSV, PDF).
 
+- **Objectives:**
+  - Automate the account management process to improve efficiency and accuracy.
+  - Ensure secure transactions and data management.
+  
+- **Decision to Develop:** 
+  The system was developed as a custom solution for IE Bank Corp to integrate account management functions while ensuring compliance with banking regulations.
 
+---
 
 ## Assumptions
-`basic assumptions upon which`
-`the specific software requirements depend such that if the assumptions change, the`
-`requirements also change. `
-`Assumptions include:`
-`- Availability of a hardware/software platform`
-`- Developments in technology`
-`- Availability of personnel`
-`- Availability of specific equipment`
 
+- **Platform:** PostgreSQL is assumed to be the database system, with web hosting for the frontend and API components.
+- **Technology:** The system will rely on modern web development stacks, including React for frontend and Node.js/Python for the backend API.
+- **Personnel:** Sufficient developers, testers, and business analysts are available for testing and deployment.
+- **Equipment:** Cloud-based or on-premise infrastructure for hosting the application and database.
 
-
+---
 
 ## Constraints
-`Conditions outside the control of the project that limit the design`
-`alternatives. Describe any high-level items that limit the developer's options for designing`
-`the software,`
-`such as:`
-`- Standards (including hardware and software) Imposed on the Solution`
-`- Schedule`
-`- Budget`
-`- Preferred Software Programming Language(s)`
-`- Required Development Tools`
-`- Handling of Security Requirements (if any)`
-`- Potential Risks`
-`- Policy and Regulation`
 
+- **Standards:** The system must comply with banking and data security regulations.
+- **Schedule:** Development must be completed within the semester timeline.
+- **Budget:** Resources for additional infrastructure (cloud services, backups) are limited.
+- **Programming Languages:** The backend API is developed using Python or Node.js, and the frontend uses JavaScript/React.
+- **Development Tools:** VSCode and Git for version control.
+- **Security:** All sensitive data (e.g., passwords) must be encrypted, and the system should have robust authentication and authorization mechanisms.
+- **Risks:** Data breaches and system downtime are potential risks.
+- **Policy/Regulation:** Compliance with banking standards, GDPR for data protection.
 
-
-
-
-
+---
 
 # Software Requirements
 
-
-
-
-## Functional requirements
-`These requirements should describe high-level business functions performed by the`
-`system. Each requirement should be uniquely numbered and identified for traceability.`
-`- Describe engineering algorithms and business rules to be used in general terms`
-`- Describe sources of inputs (manual data entry, read files, etc.)`
-`- Describe the range of validity of input and validation`
-`- Describe any processing requirements: such as validity checks, sequence of`
-`operations, error handling, or responses to abnormal situations and degraded`
-`operations`
-`- Describe the outputs required: such as report formats, plotting, etc.`
-`- Requirements Traceability Matrix: A Requirements Traceability Matrix (RTM)`
-`helps track the requirements and features of the software throughout the software`
-`process`
+## Functional Requirements
 
 1. **User Authentication**
    - The system must allow users to securely log in using their credentials.
@@ -125,12 +139,7 @@
 
 ---
 
-
-
-##  Interface Requirements
-`- Specify major interfaces between the system and users.`
-`- Specify descriptions of each interface, if any, between the application system and`
-`external hardware devices as well as interfaces to other application systems`
+## Interface Requirements
 
 - **Web Interface (UI/UX):** A user-friendly interface for bank employees to interact with the system.
    - It should provide login functionality, forms for CRUD operations, and responsive design for different devices.
@@ -139,11 +148,7 @@
 
 ---
 
-
-
 ## Data Management
-`Describe the data management requirements for the system, including the primary data`
-`sources and repositories. Also describe the data retention, archival, and warehousing.`
 
 - **Primary Data Source:** PostgreSQL database to store and manage all data related to accounts, transactions, and users.
 - **Retention and Archival:** All records must be kept for a minimum of 5 years. Older records will be archived.
@@ -151,79 +156,41 @@
 
 ---
 
-
-## Non-functional requirements
-`Describe the non-functional requirements; do not state how these requirements will be`
-`satisfied.`
+# Non-functional Requirements
 
 ### Security
-`Describe the attributes of each of the topics listed`
-`- Security - describe the requirements for application system security controls; such`
-`as authentication and authorization`
-`- Availability - System availability is the time when the application must be`
-`available for use and times that are most acceptable for maintenance.`
-`- Reliability - Reliability is the probability that the system will be able to process`
-`work correctly and completely without being aborted.`
-`- Recoverability - Recoverability is the ability to restore function and data in the`
-`event of a failure and amount of time to restore functions after failure.`
-`- Business Continuity - Business continuity requirements capture the features and`
-`actions pertaining to resumption of normal service, critical functions and`
-`protection of data in the event of a catastrophic even`
 
 - **Authentication and Authorization:** Only authenticated users can access the system, and role-based access control should ensure that only authorized users can perform certain actions (e.g., account deletion).
 - **Encryption:** Sensitive data, such as passwords, must be encrypted at rest and in transit using industry-standard encryption protocols.
-  
 
+### Availability and Reliability
 
-### Availability and reliability
 - The system must be available 99.9% of the time, with minimal downtime scheduled during off-hours for maintenance.
 
-
 ### Recoverability
+
 - **Backup and Restore:** In the event of system failure, the system should be restored from the most recent backup within 1 hour.
 
-
 ### Business Continuity
+
 - A disaster recovery plan must be in place to restore critical services in the event of a catastrophic failure, ensuring recovery within 2 hours.
 
-
-### Cost management
-Azure key access provided by school
-
-### System maintenance and support
-`Describe maintenance and support requirements`
+### System Maintenance and Support
 
 - The system must include documentation for all components, regular updates must be applied monthly, and support personnel should be available during business hours.
 
-
-
-### Performance, Capacity and Scalability
-`- Describe the Static and Dynamic numerical requirements (i.e. number of`
-`simultaneous users, size of tables, number of task/transactions to be completed`
-`per unit time).`
-`- List the required capacities and expected volumes of major business transactions.`
-`Estimate for at least 3-5 years. Expected volumes and capacities should be stated`
-`in terms of current and future growth in business transactions. This input is used`
-`to estimate the application's ability to either handle growing amounts of work or`
-`to be readily enlarged (scalability).`
+### Performance, Capacity, and Scalability
 
 - The system must support at least 10,000 concurrent users with response times under 2 seconds for key operations like transactions.
 - Expected growth over 5 years is a 20% increase in users and a 50% increase in transaction volume. The system should scale horizontally to accommodate this growth.
 
 ---
 
+# Software Modeling
 
+## Use Case and Sequence Model
 
-
-
-
-# Software modeling
-
-
-
-
-## Use Case and Sequential model
-`Add Use Case and Sequence diagram/s and explain each use case.`
+### Use Case: Account Creation
 
 - **Actor:** Bank Employee
 - **Precondition:** The employee is logged into the system.
@@ -234,62 +201,131 @@ Azure key access provided by school
   4. A success message with the `account_id` is displayed.
 
 ### Sequence Diagram for Account Creation:
-User -> Front End (POST /accounts) -> API -> Database API -> Front End (Success Response)
----
-
-
-
-## Entity Relationship Diagram (ERD)
-
-The ERD will include the following entities:
-- **Accounts:** `account_id`, `account_name`, `balance`, `account_type`.
-- **Users:** `user_id`, `username`, `password_hash`, `role`.
-- **Transactions:** `transaction_id`, `account_id`, `amount`, `transaction_type`, `timestamp`.
-
----
-
-## Data Flow Diagram (DFD)
-
-- **Level 0:**
-  - User interacts with the web interface for account and transaction management. The requests are processed by the API, which interacts with the database.
-  
-- **Level 1:**
-  - The front end sends requests to the API, which performs CRUD operations in the PostgreSQL database and returns results or errors back to the user.
-
-
-
-
-
-
 
 # Design
 
+## Infrastructure Architecture Design
 
+The **Bank Account Management System** will follow a layered architecture design, which separates different concerns and enhances scalability, maintainability, and security.
 
+- **Frontend Layer (IE Bank Web Portal):**
+  - Built using HTML, CSS, and JavaScript (React framework) to provide a responsive interface for bank employees.
+  - Communicates with the API for all data-related tasks via AJAX/HTTP requests.
+  
+- **Backend Layer (API):**
+  - A RESTful API built using Node.js/Python to handle business logic and interact with the database.
+  - Provides endpoints for CRUD operations on bank accounts and transaction processing.
+  - Implements authentication and authorization using JWT (JSON Web Tokens).
 
-## Infrastructure Architecture design
+- **Database Layer:**
+  - A PostgreSQL database to store account data, user credentials, and transaction histories.
+  - Data is stored in relational tables with indexing for faster lookups.
 
+- **Infrastructure (Hosting):**
+  - The application will be deployed using **Heroku** or **Azure** for hosting the backend, with **PostgreSQL** databases hosted on the same platform for low-latency interaction.
+  - Regular backups of the database are automated for disaster recovery.
 
+---
 
-## GUI mockups
+## GUI Mockups
 
+1. **Login Page:**
+   - Includes fields for username and password.
+   - Role-based access for administrators and standard employees.
+   
+2. **Dashboard:**
+   - Displays the list of bank accounts.
+   - Options for CRUD operations (Create, Update, Delete) available as buttons for each account.
+   
+3. **Transaction Processing Page:**
+   - Form for selecting the account, transaction type (deposit/withdrawal/transfer), and entering the amount.
+   - Transaction history is shown in a table below the form.
+   
+4. **Reports Page:**
+   - Date range selector for generating reports.
+   - Download options in PDF or CSV format.
 
+---
 
-## Environments design
+## Environments Design
 
+- **Development Environment:**
+  - Local development setup using Docker for containerization.
+  - Developers use **Git** for version control and **Visual Studio Code (VSCode)** for coding.
 
+- **Testing/UAT Environment:**
+  - Hosted on **Heroku/Azure** for testing, where business analysts will validate features before deployment.
+  - Includes integration with continuous integration tools (like **GitHub Actions**) for automated testing.
 
-## Release strategy
+- **Production Environment:**
+  - Hosted on **Azure** for scalability and reliability.
+  - Secure database access using **SSL/TLS** encryption.
+  - Regular backups and disaster recovery setup included.
 
+---
 
+## Release Strategy
 
+- **Version Control:** 
+  - Follow a **Gitflow workflow** where feature development is done in branches and merged to the main branch after testing.
+  
+- **Release Phases:**
+  1. **Alpha:** Internal testing by developers, focusing on basic features.
+  2. **Beta:** Deployment to the UAT environment for testing by business analysts and QA teams.
+  3. **Release Candidate:** Final stage after feedback from UAT. Includes minor bug fixes and performance improvements.
+  4. **Production Release:** Deployment to the production environment with monitoring tools enabled.
 
+- **Post-Release:**
+  - **Hotfixes** for urgent issues.
+  - **Patch releases** for minor updates and security improvements.
+  - **Major updates** planned on a quarterly basis, if needed.
 
-
+---
 
 # Software Quality Assurance (SQA)
 
+## Test Plan
 
+### Objectives:
+The test plan ensures that the **Bank Account Management System** functions as expected and meets the business and technical requirements.
 
+### Types of Testing:
 
-## Test plan
+1. **Unit Testing:**
+   - Performed on individual components (API, database functions) to ensure that each function behaves as expected.
+   - Tools: **Jest**, **Mocha**, or **Pytest** (depending on backend language).
+   
+2. **Integration Testing:**
+   - Validates the interaction between the frontend and backend API.
+   - Ensures that data flows correctly between the web interface and the database.
+   - Tools: **Postman** for API testing, **Selenium** for UI testing.
+   
+3. **User Acceptance Testing (UAT):**
+   - Performed in the UAT environment by business analysts.
+   - Focus on validating that business requirements (account creation, transactions, reporting) are met.
+   
+4. **Regression Testing:**
+   - Ensures that new features or updates do not introduce bugs into existing functionality.
+   - Automated scripts run to test common functions after every new code deployment.
+   
+5. **Performance Testing:**
+   - Checks if the system can handle the expected number of users (10,000 concurrent) with an acceptable response time (<2 seconds).
+   - Tools: **Apache JMeter** or **Gatling** for load testing.
+
+6. **Security Testing:**
+   - Ensures sensitive data is encrypted and protected from unauthorized access.
+   - Penetration testing to check for vulnerabilities like SQL injection, cross-site scripting (XSS), and insecure authentication.
+   
+### Testing Schedule:
+1. **Unit Testing:** During development (continuous).
+2. **Integration Testing:** After key features are integrated.
+3. **UAT:** After integration testing is complete.
+4. **Performance Testing:** Before the production release.
+5. **Security Testing:** Regularly scheduled and before every major release.
+
+---
+
+## Conclusion
+
+The **Bank Account Management System** is designed with a robust infrastructure and will follow best practices in terms of testing and deployment. The combination of detailed UI/UX mockups, layered architecture, and a comprehensive release and testing strategy ensures that the application will meet the needs of the bank efficiently and securely.
+
