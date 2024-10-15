@@ -202,6 +202,30 @@ The end users include bank employees (admin and non-admin roles), with varying l
 
 ### Sequence Diagram for Account Creation:
 
+User -> Front End (POST /accounts) -> API -> Database API -> Front End (Success Response)
+
+
+---
+
+## Entity Relationship Diagram (ERD)
+
+The ERD will include the following entities:
+- **Accounts:** `account_id`, `account_name`, `balance`, `account_type`.
+- **Users:** `user_id`, `username`, `password_hash`, `role`.
+- **Transactions:** `transaction_id`, `account_id`, `amount`, `transaction_type`, `timestamp`.
+
+---
+
+## Data Flow Diagram (DFD)
+
+- **Level 0:**
+  - User interacts with the web interface for account and transaction management. The requests are processed by the API, which interacts with the database.
+  
+- **Level 1:**
+  - The front end sends requests to the API, which performs CRUD operations in the PostgreSQL database and returns results or errors back to the user.
+
+
+
 # Design
 
 ## Infrastructure Architecture Design
