@@ -2,7 +2,6 @@
 
 The **IE Bank Account Management System** is being developed to streamline and handle accounts at IE Bank Corp. The project involves the creation of a web-based application that allows for CRUD (Create, Read, Update, Delete) operations on bank accounts. The system integrates with a backend API and a PostgreSQL database and is currently in the **User Acceptance Testing (UAT)** phase before final deployment to production. We will explore how I deployed it using Azure, and the process of connecting FE - BE - DB. We have 2 environments: Development (for testing and modifications. Which will come from branches different than the main) and UAT (for user acceptance testing. Content will come for PR (pull requests) to main). We used Flusk for BE API, testing it with POSTMAN, and Node.js (along with vue) for Frontend. 
 
----
 
 ## General System Description
 
@@ -45,8 +44,6 @@ The **IE Bank Account Management System** is being developed to streamline and h
 - **Version Control:** Managed via Git with separate branches for development and testing.
 - **Review and Documentation Standards:** Peer reviews of code and maintaining detailed documentation on system functions and testing procedures.
 
----
-
 ## System Context
 
 - **Important Features:**
@@ -60,16 +57,12 @@ The **IE Bank Account Management System** is being developed to streamline and h
 - **Decision to Develop:** 
   The system was developed as a custom solution for IE Bank Corp to integrate account management functions.
 
----
-
 ## Assumptions
 
 - **Platform:** PostgreSQL is assumed to be the database system, with web hosting for the frontend and API components.
 - **Technology:** The system will rely on modern web development stacks, including Node.js/Python/Flask/more for the backend API. And Azure for deployment
 - **Personnel:** Sufficient developers, testers, and business analysts are available for UAT and deployment.
 - **Equipment:** Cloud-based infrastructure for hosting the application and database.
-
----
 
 ## Constraints
 
@@ -158,16 +151,11 @@ The **IE Bank Account Management System** is being developed to streamline and h
 
 User -> Front End (POST /accounts) -> API -> Database API -> Front End (Success Response)
 
-
----
-
 ## Entity Relationship Diagram (ERD)
 
 The ERD will include the following entities:
 - **Accounts:** `account_id`, `account_name`, `balance`, `currency`, `county`, `status`.
 - **Actions:** `Create account`, `edit`, `delete`
-
----
 
 ## Data Flow Diagram (DFD)
 
@@ -199,8 +187,6 @@ The **Bank Account Management System** will follow a layered architecture design
 
 - **Infrastructure (Hosting):**
   - The application is deployed using **Azure** for hosting the backend, with **PostgreSQL** databases hosted on the same platform for low-latency interaction. Along with bicep files, we are able to automate deploy of the desired environment based on triggered conditions. Combined with Github workflow actions.
-
----
 
 ## GUI Mockups
 
@@ -279,7 +265,7 @@ The test plan ensures that the **Bank Account Management System** functions as e
 
 ---
 
-## Conclusion
+# Conclusion
 
 The **Bank Account Management System** is designed with a robust infrastructure and will follow best practices in terms of testing and deployment. The combination of detailed UI/UX mockups, layered architecture, and a comprehensive release and testing strategy ensures that the application will meet the needs of the bank efficiently and securely.
 
