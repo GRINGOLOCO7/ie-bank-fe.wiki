@@ -164,9 +164,8 @@ User -> Front End (POST /accounts) -> API -> Database API -> Front End (Success 
 ## Entity Relationship Diagram (ERD)
 
 The ERD will include the following entities:
-- **Accounts:** `account_id`, `account_name`, `balance`, `account_type`.
-- **Users:** `user_id`, `username`, `password_hash`, `role`.
-- **Transactions:** `transaction_id`, `account_id`, `amount`, `transaction_type`, `timestamp`.
+- **Accounts:** `account_id`, `account_name`, `balance`, `currency`, `county`, `status`.
+- **Actions:** `Create account`, `edit`, `delete`
 
 ---
 
@@ -184,46 +183,33 @@ The ERD will include the following entities:
 
 ## Infrastructure Architecture Design
 
-The **Bank Account Management System** will follow a layered architecture design, which separates different concerns and enhances scalability, maintainability, and security.
+The **Bank Account Management System** will follow a layered architecture design, which separates different concerns and enhances scalability, user-friendly UI, and CRUD actions.
 
 - **Frontend Layer (IE Bank Web Portal):**
-  - Built using HTML, CSS, and JavaScript (React framework) to provide a responsive interface for bank employees.
-  - Communicates with the API for all data-related tasks via AJAX/HTTP requests.
+  - Built using HTML, vue, and JavaScript (React framework) to provide a responsive interface for bank employees.
+  - Communicates with the API for all data-related tasks via HTTP requests.
   
 - **Backend Layer (API):**
-  - A RESTful API built using Node.js/Python to handle business logic and interact with the database.
+  - API built using Python to handle business logic and interact with the database.
   - Provides endpoints for CRUD operations on bank accounts and transaction processing.
-  - Implements authentication and authorization using JWT (JSON Web Tokens).
 
 - **Database Layer:**
-  - A PostgreSQL database to store account data, user credentials, and transaction histories.
+  - A PostgreSQL database to store account data and user credentials.
   - Data is stored in relational tables with indexing for faster lookups.
 
 - **Infrastructure (Hosting):**
-  - The application will be deployed using **Heroku** or **Azure** for hosting the backend, with **PostgreSQL** databases hosted on the same platform for low-latency interaction.
-  - Regular backups of the database are automated for disaster recovery.
+  - The application is deployed using **Azure** for hosting the backend, with **PostgreSQL** databases hosted on the same platform for low-latency interaction. Along with bicep files, we are able to automate deploy of the desired environment based on triggered conditions. Combined with Github workflow actions.
 
 ---
 
 ## GUI Mockups
 
-1. **Login Page:**
-   - Includes fields for username and password.
-   - Role-based access for administrators and standard employees.
+1. **Index Page:**
+   - Home page with welcome and IE logo
    
 2. **Dashboard:**
    - Displays the list of bank accounts.
-   - Options for CRUD operations (Create, Update, Delete) available as buttons for each account.
-   
-3. **Transaction Processing Page:**
-   - Form for selecting the account, transaction type (deposit/withdrawal/transfer), and entering the amount.
-   - Transaction history is shown in a table below the form.
-   
-4. **Reports Page:**
-   - Date range selector for generating reports.
-   - Download options in PDF or CSV format.
-
----
+   - Options for CRUD operations (Create, Update, Delete) are available as buttons for each account.
 
 ## Environments Design
 
@@ -232,15 +218,11 @@ The **Bank Account Management System** will follow a layered architecture design
   - Developers use **Git** for version control and **Visual Studio Code (VSCode)** for coding.
 
 - **Testing/UAT Environment:**
-  - Hosted on **Heroku/Azure** for testing, where business analysts will validate features before deployment.
-  - Includes integration with continuous integration tools (like **GitHub Actions**) for automated testing.
+  - Hosted on **Azure** for testing, where business analysts will validate features before deployment.
+  - Includes integration with continuous integration tools (**GitHub Actions**) for automated testing.
 
 - **Production Environment:**
   - Hosted on **Azure** for scalability and reliability.
-  - Secure database access using **SSL/TLS** encryption.
-  - Regular backups and disaster recovery setup included.
-
----
 
 ## Release Strategy
 
@@ -249,14 +231,9 @@ The **Bank Account Management System** will follow a layered architecture design
   
 - **Release Phases:**
   1. **Alpha:** Internal testing by developers, focusing on basic features.
-  2. **Beta:** Deployment to the UAT environment for testing by business analysts and QA teams.
-  3. **Release Candidate:** Final stage after feedback from UAT. Includes minor bug fixes and performance improvements.
-  4. **Production Release:** Deployment to the production environment with monitoring tools enabled.
-
-- **Post-Release:**
-  - **Hotfixes** for urgent issues.
-  - **Patch releases** for minor updates and security improvements.
-  - **Major updates** planned on a quarterly basis, if needed.
+  2. **Beta:** Deployment to the Development environment for testing.
+  3. **Release Candidate:** Includes minor bug fixes and performance improvements.
+  4. **Production Release:** Deployment to the production environment with monitoring tools enabled in UAT environment.
 
 ---
 
@@ -271,7 +248,7 @@ The test plan ensures that the **Bank Account Management System** functions as e
 
 1. **Unit Testing:**
    - Performed on individual components (API, database functions) to ensure that each function behaves as expected.
-   - Tools: **Jest**, **Mocha**, or **Pytest** (depending on backend language).
+   - Tools: **Pytest**. Result in a 81% coverage.
    
 2. **Integration Testing:**
    - Validates the interaction between the frontend and backend API.
@@ -288,7 +265,6 @@ The test plan ensures that the **Bank Account Management System** functions as e
    
 5. **Performance Testing:**
    - Checks if the system can handle the expected number of users (10,000 concurrent) with an acceptable response time (<2 seconds).
-   - Tools: **Apache JMeter** or **Gatling** for load testing.
 
 6. **Security Testing:**
    - Ensures sensitive data is encrypted and protected from unauthorized access.
