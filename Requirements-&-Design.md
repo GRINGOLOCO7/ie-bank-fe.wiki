@@ -1,37 +1,28 @@
 # Introduction
 
-The **Bank Account Management System** is being developed to streamline and automate account handling at IE Bank Corp. The project involves the creation of a web-based application that allows for CRUD (Create, Read, Update, Delete) operations on bank accounts. The system integrates with a backend API and a PostgreSQL database and is currently in the **User Acceptance Testing (UAT)** phase before final deployment to production.
+The **IE Bank Account Management System** is being developed to streamline and handle accounts at IE Bank Corp. The project involves the creation of a web-based application that allows for CRUD (Create, Read, Update, Delete) operations on bank accounts. The system integrates with a backend API and a PostgreSQL database and is currently in the **User Acceptance Testing (UAT)** phase before final deployment to production. We will explore how I deployed it using Azure, and the process of connecting FE - BE - DB. We have 2 environments: Development (for testing and modifications. Which will come from branches different than the main) and UAT (for user acceptance testing. Content will come for PR (pull requests) to main). We used Flusk for BE API, testing it with POSTMAN, and Node.js (along with vue) for Frontend. 
 
 ---
 
 ## General System Description
 
-- The system is being developed to improve the efficiency of managing bank accounts by automating processes and reducing manual input errors.
+- The system is being developed to improve the efficiency of managing bank accounts and learn web app deployment:
   
 - **Components:**
   1. **Frontend (Bank Web Portal):** A user-friendly web interface for managing bank accounts.
-  2. **Backend (RESTful API):** Processes requests from the frontend and performs operations on the database.
+  2. **Backend (Flask API):** Processes requests from the frontend and performs actions to the DB (POST, PUT, DELETE, GET).
   3. **PostgreSQL Database:** Stores all user and account data.
 
 - **Interfaces:**
   - **User Interface (Web Portal):** Allows interaction with the account management system.
-  - **REST API:** Facilitates CRUD operations and communication between the frontend and the database.
+  - **REST API:** Facilitates CRUD operations and communication between the front end and the database.
   - **Database Interface:** Performs data transactions like storing, updating, and retrieving account details.
-
----
 
 ### System Environments and Modes
 
 - **Development Environment:** Where the system is built and unit-tested.
 - **Testing (UAT) Environment:** For integration and acceptance testing by the business analysts.
-- **Production Environment:** The live environment where the system will be available to bank employees and users.
-  
-- **Modes:**
-  - **Normal Mode:** Daily operations like creating, updating, and deleting accounts.
-  - **Debug Mode:** Troubleshooting system errors during development and testing phases.
-  - **Disaster Recovery Mode:** Backup and restore processes in case of failure.
-
----
+- **Production Environment:** The live environment where the system will be available to bank employees and users (not developed).
 
 ### User Characteristics
 
@@ -40,8 +31,6 @@ The end users include bank employees (admin and non-admin roles), with varying l
 - **Input Display/User Interface:** Web-based interface allowing for easy navigation and clear account management.
 - **Operator Control Requirements:** Role-based access control ensuring that only authorized users can perform sensitive operations (e.g., deleting accounts).
 - **User Operations:** Users perform operations like creating new accounts, updating account details, processing transactions, and generating reports.
-
----
 
 ### Operational Scenarios
 
