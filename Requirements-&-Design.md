@@ -26,27 +26,23 @@ The **IE Bank Account Management System** is being developed to streamline and h
 
 ### User Characteristics
 
-The end users include bank employees (admin and non-admin roles), with varying levels of access and responsibilities.
-
 - **Input Display/User Interface:** Web-based interface allowing for easy navigation and clear account management.
 - **Operator Control Requirements:** Role-based access control ensuring that only authorized users can perform sensitive operations (e.g., deleting accounts).
-- **User Operations:** Users perform operations like creating new accounts, updating account details, processing transactions, and generating reports.
+- **User Operations:** Users perform operations like creating new accounts, updating account details, seeing accounts, and deleting them.
 
 ### Operational Scenarios
 
 1. **Normal Operation:** 
-   - A bank employee logs into the system, views a list of accounts, and updates account information as needed.
+   - A bank employee logs into the system views a list of accounts, and updates account information as needed.
 
-2. **Disaster Mode:** 
+2. **Disaster Mode:** (not explicitly implemented)
    - In case of data loss, the system administrator initiates the recovery process from the most recent backup.
-
----
 
 ### Standards, Procedures, and Processes Used in this Project
 
-- **Software Development Process:** Follows Agile methodology with iterative development and continuous testing.
-- **Coding Standards:** Adheres to RESTful API standards for backend development.
-- **Version Control:** Managed via Git with separate branches for development, testing, and production.
+- **Software Development Process:** Follows Agile methodology with iterative development, continuous testing, and dynamic deployment through Azure and Bicep files.
+- **Coding Standards:** API standards for backend development.
+- **Version Control:** Managed via Git with separate branches for development and testing.
 - **Review and Documentation Standards:** Peer reviews of code and maintaining detailed documentation on system functions and testing procedures.
 
 ---
@@ -54,40 +50,34 @@ The end users include bank employees (admin and non-admin roles), with varying l
 ## System Context
 
 - **Important Features:**
-  - Secure user login.
-  - CRUD operations for bank accounts.
-  - Role-based access control.
-  - Transaction processing.
-  - Report generation (CSV, PDF).
+  - CRUD (GET, PUT, POST, DELETE) operations for bank accounts.
 
 - **Objectives:**
-  - Automate the account management process to improve efficiency and accuracy.
-  - Ensure secure transactions and data management.
+  - Create managing account system
+  - learn deploy apps with azure
+  - automate deployment trough Git workflow and comunication with azure bicep
   
 - **Decision to Develop:** 
-  The system was developed as a custom solution for IE Bank Corp to integrate account management functions while ensuring compliance with banking regulations.
+  The system was developed as a custom solution for IE Bank Corp to integrate account management functions.
 
 ---
 
 ## Assumptions
 
 - **Platform:** PostgreSQL is assumed to be the database system, with web hosting for the frontend and API components.
-- **Technology:** The system will rely on modern web development stacks, including React for frontend and Node.js/Python for the backend API.
-- **Personnel:** Sufficient developers, testers, and business analysts are available for testing and deployment.
-- **Equipment:** Cloud-based or on-premise infrastructure for hosting the application and database.
+- **Technology:** The system will rely on modern web development stacks, including Node.js/Python/Flask/more for the backend API. And Azure for deployment
+- **Personnel:** Sufficient developers, testers, and business analysts are available for UAT and deployment.
+- **Equipment:** Cloud-based infrastructure for hosting the application and database.
 
 ---
 
 ## Constraints
 
-- **Standards:** The system must comply with banking and data security regulations.
-- **Schedule:** Development must be completed within the semester timeline.
-- **Budget:** Resources for additional infrastructure (cloud services, backups) are limited.
-- **Programming Languages:** The backend API is developed using Python or Node.js, and the frontend uses JavaScript/React.
+- **Schedule:** Development must be completed within the 15/10/2024
+- **Budget:** Resources for additional infrastructure (cloud services Azure)
+- **Programming Languages:** The backend API is developed using Python with Flask (SQLite for local DB as well as pbAdmin and Postman for testing), and the frontend uses JavaScript/Node.js and vue.
 - **Development Tools:** VSCode and Git for version control.
-- **Security:** All sensitive data (e.g., passwords) must be encrypted, and the system should have robust authentication and authorization mechanisms.
-- **Risks:** Data breaches and system downtime are potential risks.
-- **Policy/Regulation:** Compliance with banking standards, GDPR for data protection.
+- **Security:** Azure credentials will be kept secret in secret variables of Github repos and other important variables in .gitignore or as well in environment variables of Git
 
 ---
 
@@ -96,52 +86,32 @@ The end users include bank employees (admin and non-admin roles), with varying l
 ## Functional Requirements
 
 1. **User Authentication**
-   - The system must allow users to securely log in using their credentials.
-   - **Input:** Username and password.
-   - **Output:** A session token granting access to the system.
-   - **Processing:** Validate user credentials and generate a session.
+   - There will be no useer aut.
 
 2. **Bank Account Management (CRUD Operations)**
    - **Create:** The system must allow authorized users to create a new bank account.
-     - **Input:** Account details such as `account_name`, `account_type`, `initial_deposit`.
-     - **Output:** Confirmation of successful account creation.
-     - **Validation:** Ensure that `account_name` is unique and `initial_deposit` meets the minimum required balance.
+     - **Input:** Account details: `account_name`, `county`, `currency`.
+     - **Output:** Confirmation of successful account creation and generation ID.
    - **Read:** Users must be able to view all account details or search by `account_id`.
-     - **Output:** A list of bank accounts with relevant details such as `account_id`, `balance`, `account_type`.
+     - **Output:** A list of bank accounts with relevant details such as `account_id`, `balance`, and `county`.
    - **Update:** Users must be able to modify the details of an existing account.
-     - **Input:** Fields like `account_name`, `account_type`, `balance` for update.
+     - **Input:** Fields like `account_name`, and `balance` for update.
      - **Output:** A confirmation that the account has been updated.
    - **Delete:** Users must be able to delete accounts.
-     - **Input:** `account_id` of the account to be deleted.
+     - **Input:** button
      - **Output:** A confirmation message that the account was deleted.
-
-3. **Transaction Processing**
-   - Users must be able to perform transactions (deposit, withdrawal, and transfer).
-   - **Input:** Transaction details such as `transaction_type`, `amount`, `from_account`, `to_account` (for transfers).
-   - **Output:** Confirmation message with updated account balances.
-   - **Validation:** Ensure that the `from_account` has sufficient funds before processing a withdrawal or transfer.
-
-4. **Reports Generation**
-   - The system must generate daily, weekly, and monthly transaction reports.
-   - **Input:** Time range and account filters.
-   - **Output:** PDF or CSV formatted reports of transactions within the specified range.
-
----
 
 ## Interface Requirements
 
 - **Web Interface (UI/UX):** A user-friendly interface for bank employees to interact with the system.
    - It should provide login functionality, forms for CRUD operations, and responsive design for different devices.
-- **API Interface:** A RESTful API to allow external systems to integrate with the bank's account management features.
-   - Endpoints should handle account creation, updates, and deletion using JSON over HTTP.
-
----
+- **API Interface:** A postman API to allow external systems to integrate with the bank's account management features.
 
 ## Data Management
 
-- **Primary Data Source:** PostgreSQL database to store and manage all data related to accounts, transactions, and users.
-- **Retention and Archival:** All records must be kept for a minimum of 5 years. Older records will be archived.
-- **Data Backup:** Automated backups should be performed daily, and data must be recoverable in case of failure.
+- **Primary Data Source:** PostgreSQL database to store and manage all data related to accounts, balance, and users.
+- **Retention and Archival:** All records must be kept for a minimum of 5 years. Older records will be archived. (not implemented)
+- **Data Backup:** Automated backups should be performed daily, and data must be recoverable in case of failure. (not implemented)
 
 ---
 
@@ -149,29 +119,24 @@ The end users include bank employees (admin and non-admin roles), with varying l
 
 ### Security
 
-- **Authentication and Authorization:** Only authenticated users can access the system, and role-based access control should ensure that only authorized users can perform certain actions (e.g., account deletion).
-- **Encryption:** Sensitive data, such as passwords, must be encrypted at rest and in transit using industry-standard encryption protocols.
+- There is no security level in the webapp
+- Security is aimed when avoiding sharing crucial variables
 
 ### Availability and Reliability
 
-- The system must be available 99.9% of the time, with minimal downtime scheduled during off-hours for maintenance.
+- The system must be available 99.9% of the time, with minimal downtime scheduled during off-hours for maintenance. UAT environment has this scope, will be always up and running, while dev environment is just for testing an dadding new features before merging working code to UAT
 
 ### Recoverability
 
-- **Backup and Restore:** In the event of system failure, the system should be restored from the most recent backup within 1 hour.
-
-### Business Continuity
-
-- A disaster recovery plan must be in place to restore critical services in the event of a catastrophic failure, ensuring recovery within 2 hours.
+- **Backup and Restore:** In the event of system failure, the system should be restored from the most recent backup within 1 hour. (not explored)
 
 ### System Maintenance and Support
 
-- The system must include documentation for all components, regular updates must be applied monthly, and support personnel should be available during business hours.
+- The system includes documentation for all components and updates.
 
 ### Performance, Capacity, and Scalability
 
-- The system must support at least 10,000 concurrent users with response times under 2 seconds for key operations like transactions.
-- Expected growth over 5 years is a 20% increase in users and a 50% increase in transaction volume. The system should scale horizontally to accommodate this growth.
+- The system is cloud-hosted. This means that traffic can be handled just by adding more resources. For now users are me and the professor.
 
 ---
 
@@ -184,8 +149,8 @@ The end users include bank employees (admin and non-admin roles), with varying l
 - **Actor:** Bank Employee
 - **Precondition:** The employee is logged into the system.
 - **Steps:**
-  1. The employee navigates to the "Create Account" page.
-  2. They input required details (`account_name`, `account_type`, `initial_deposit`).
+  1. The employee navigates to the "Accounts" page.
+  2. They input the required details (`account_name`, `currency`, and `country`).
   3. The system validates the input and creates the account.
   4. A success message with the `account_id` is displayed.
 
