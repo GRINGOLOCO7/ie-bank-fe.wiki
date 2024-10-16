@@ -194,6 +194,17 @@ The **Bank Account Management System** will follow a layered architecture design
 
 ## GUI Mockups
 
+![Immagine WhatsApp 2024-10-16 ore 16 46 50_6e59589c](https://github.com/user-attachments/assets/e42b47f2-1855-446a-902a-de2fcf7ff825)
+
+![Immagine WhatsApp 2024-10-16 ore 16 46 51_f8b25006](https://github.com/user-attachments/assets/33666cf2-5966-40e1-89e9-f90fb72a1972)
+
+![Immagine WhatsApp 2024-10-16 ore 16 46 51_b0550ea0](https://github.com/user-attachments/assets/018dcf99-f9ab-4f52-8a88-09cdd714d0d8)
+
+![Immagine WhatsApp 2024-10-16 ore 16 46 51_98a585d0](https://github.com/user-attachments/assets/bc877ab2-f5e6-4e58-aad8-82bd8bc7045a)
+
+![Immagine WhatsApp 2024-10-16 ore 16 46 51_82817e0c](https://github.com/user-attachments/assets/b9e90aab-0e7e-4f5c-935f-3186b2c2ec1b)
+
+
 1. **Index Page:**
    - Home page with welcome and IE logo
    
@@ -202,6 +213,8 @@ The **Bank Account Management System** will follow a layered architecture design
    - Options for CRUD operations (Create, Update, Delete) are available as buttons for each account.
 
 ## Environments Design
+
+![gitgit](https://github.com/user-attachments/assets/0c323f84-4bd0-404c-88c0-20511a45b458)
 
 - **Development Environment:**
   - Local development setup using Docker for containerization.
@@ -214,8 +227,7 @@ The **Bank Account Management System** will follow a layered architecture design
 - **Production Environment:**
   - Hosted on **Azure** for scalability and reliability.
 
-![Immagine WhatsApp 2024-10-16 ore 16 19 18_d2d121e2](https://github.com/user-attachments/assets/acc45704-4139-476b-99fb-6899ef9a3429)
-
+![envs](https://github.com/user-attachments/assets/ec94fe9f-65cc-4a25-857a-70eee7b1745c)
 
 ## Release Strategy
 
