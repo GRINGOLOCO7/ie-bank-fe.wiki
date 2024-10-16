@@ -236,7 +236,16 @@ The test plan ensures that the **Bank Account Management System** functions as e
 
 1. **Unit Testing:**
    - Performed on individual components (API, database functions) to ensure that each function behaves as expected.
-   - Tools: **Pytest**. Result in a 81% coverage.
+   - Tools: **Pytest**. Resulting in a 81% coverage.
+            - test wrong HTTP handling in BE code
+            - tested Get account module function
+            - tested Create Account function
+            - tested Updating/editing account function
+            - tested the delete function
+            - tested to get a non-existing account
+            - tested update non-existing account
+            - tested delete non-existing account
+           => 81% coverage
    
 2. **Integration Testing:**
    - Validates the interaction between the frontend and backend API.
