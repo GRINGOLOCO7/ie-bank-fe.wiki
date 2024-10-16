@@ -214,6 +214,9 @@ The **Bank Account Management System** will follow a layered architecture design
 - **Production Environment:**
   - Hosted on **Azure** for scalability and reliability.
 
+![Immagine WhatsApp 2024-10-16 ore 16 19 18_d2d121e2](https://github.com/user-attachments/assets/acc45704-4139-476b-99fb-6899ef9a3429)
+
+
 ## Release Strategy
 
 - **Version Control:** 
