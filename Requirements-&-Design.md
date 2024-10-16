@@ -190,6 +190,8 @@ The **Bank Account Management System** will follow a layered architecture design
 - **Infrastructure (Hosting):**
   - The application is deployed using **Azure** for hosting the backend, with **PostgreSQL** databases hosted on the same platform for low-latency interaction. Along with bicep files, we are able to automate deploy of the desired environment based on triggered conditions. Combined with Github workflow actions.
 
+![Screenshot 2024-10-15 225956](https://github.com/user-attachments/assets/679259f3-4cbc-4f5b-a0f2-0479341fc515)
+
 ## GUI Mockups
 
 1. **Index Page:**
